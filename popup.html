@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8" />
+<title>Page to Styled PDF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="popup.css" />
+</head><body>
+  <div class="wrap">
+    <h1>Page → PDF</h1>
+
+    <fieldset><legend>Mode</legend>
+      <label><input type="radio" name="mode" value="image" checked /> Visual (image, highest fidelity)</label>
+      <label><input type="radio" name="mode" value="text" /> Text (selectable via Print)</label>
+      <small class="hint">Text mode opens the system print dialog so you can “Save as PDF”.</small>
+    </fieldset>
+
+    <fieldset id="imageOptions"><legend>Capture (Image mode)</legend>
+      <label><input type="radio" name="captureMode" value="full" checked /> Full page</label>
+      <label><input type="radio" name="captureMode" value="viewport" /> Visible viewport</label>
+      <div class="row">
+        <label><input type="checkbox" id="hideSticky" checked /> Hide sticky bars</label>
+        <label><input type="checkbox" id="smartBreaks" checked /> Smart page breaks</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="autoSize" checked /> Auto-size pages</label>
+        <label><input type="checkbox" id="smartOrientation" checked /> Smart orientation</label>
+        <label><input type="checkbox" id="autoDark" checked /> Auto dark→light</label>
+      </div>
+      <div class="row">
+        <label>JPEG quality
+          <input id="jpegQuality" type="range" min="0.5" max="1.0" step="0.02" value="0.92" />
+        </label>
+      </div>
+      <label>Exclude CSS selectors (comma-separated)
+        <input id="excludeSelectors" type="text" placeholder=".cookie, .chat-widget, #promo" />
+      </label>
+    </fieldset>
+
+    <fieldset><legend>Page Setup</legend>
+      <div class="row">
+        <label>Size<select id="pageSize"><option value="a4" selected>A4</option><option value="letter">Letter</option><option value="legal">Legal</option></select></label>
+        <label>Orientation<select id="orientation"><option value="auto" selected>Auto</option><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+      </div>
+      <div class="row">
+        <label>Margins<select id="margins"><option value="none">None</option><option value="normal" selected>Normal</option><option value="narrow">Narrow</option></select></label>
+        <label>Scale<select id="scale"><option value="1.0" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2.0">200%</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset><legend>Footer, watermark & bookmarks</legend>
+      <div class="row">
+        <label><input type="checkbox" id="showTitle" checked /> Title</label>
+        <label><input type="checkbox" id="showURL" checked /> URL</label>
+        <label><input type="checkbox" id="showTimestamp" checked /> Timestamp</label>
+        <label><input type="checkbox" id="showPageNumbers" checked /> Page X of Y</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="makeOutlines" checked /> Bookmarks from H1/H2</label>
+        <label><input type="checkbox" id="openAfter" /> Open after download (tries; requires user click)</label>
+      </div>
+      <label>Watermark text (optional)
+        <input id="watermarkText" type="text" placeholder="CONFIDENTIAL" />
+      </label>
+    </fieldset>
+
+    <fieldset><legend>Presets</legend>
+      <div class="row">
+        <label>Choose preset<select id="presetSelect"></select></label>
+      </div>
+      <div class="row">
+        <button id="applyPreset">Apply</button>
+        <button id="savePreset">Save current to this name</button>
+        <button id="deletePreset">Delete</button>
+      </div>
+      <small class="hint">Presets sync with your profile using chrome.storage.sync.</small>
+    </fieldset>
+
+    <fieldset><legend>Filename</legend>
+      <label><input type="radio" name="nameMode" value="title" checked /> Use page title</label>
+      <label class="inline"><input type="radio" name="nameMode" value="custom" /> Custom:</label>
+      <input id="customName" type="text" placeholder="Enter filename (without .pdf)" disabled />
+    </fieldset>
+
+    <button id="generateBtn">Generate PDF</button>
+  </div>
+  <script src="popup.js"></script>
+</body></html>

@@ -1,0 +1,2 @@
+@page { size: auto; margin: 12mm; }
+@media print { * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } img, svg, table, pre, code, blockquote, h1, h2, h3, h4 { break-inside: avoid; } .ptsp-hide-print, [data-ptsp-hide-print] { display: none !important; } }

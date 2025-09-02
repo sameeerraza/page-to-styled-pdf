@@ -1,0 +1,41 @@
+# Chrome Extension Build Files
+*.crx
+*.pem
+key.pem
+
+# Development
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (if you add build tools later)
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# Distribution/Build
+dist/
+build/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Chrome extension store files
+*.zip
+web-store/
